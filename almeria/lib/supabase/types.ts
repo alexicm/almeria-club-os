@@ -984,6 +984,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      fn_balance_internal: { Args: { p_contract_id: string }; Returns: number }
       fn_generate_qr_token: {
         Args: {
           p_consumer_id: string
@@ -1000,6 +1001,17 @@ export type Database = {
         Returns: boolean
       }
       fn_is_admin: { Args: never; Returns: boolean }
+      fn_list_my_sub_users: {
+        Args: never
+        Returns: {
+          cpf_mascarado: string
+          id: string
+          limite: number
+          nome: string
+          status: string
+          total_consumido: number
+        }[]
+      }
       fn_lookup_consumer: {
         Args: { p_cpf?: string; p_nome?: string }
         Returns: {
@@ -1009,6 +1021,16 @@ export type Database = {
           foto_url: string
           nome: string
           titular: string
+        }[]
+      }
+      fn_my_investor_id: { Args: never; Returns: string }
+      fn_my_statement: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          data: string
+          descricao: string
+          tipo: Database["public"]["Enums"]["ledger_entry_type"]
+          valor: number
         }[]
       }
       fn_pdv_create_transaction: {
@@ -1034,6 +1056,28 @@ export type Database = {
         SetofOptions: {
           from: "*"
           to: "transactions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      fn_provision_sub_user: {
+        Args: {
+          p_auth_user_id: string
+          p_cpf: string
+          p_limite: number
+          p_nome: string
+        }
+        Returns: {
+          created_at: string
+          id: string
+          investor_id: string
+          limite_por_transacao: number
+          profile_id: string
+          status: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "sub_users"
           isOneToOne: true
           isSetofReturn: false
         }
@@ -1104,6 +1148,40 @@ export type Database = {
           consumer_id: string
           consumer_type: Database["public"]["Enums"]["consumer_type"]
         }[]
+      }
+      fn_set_sub_user_limit: {
+        Args: { p_limite: number; p_sub_id: string }
+        Returns: {
+          created_at: string
+          id: string
+          investor_id: string
+          limite_por_transacao: number
+          profile_id: string
+          status: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "sub_users"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      fn_set_sub_user_status: {
+        Args: { p_status: string; p_sub_id: string }
+        Returns: {
+          created_at: string
+          id: string
+          investor_id: string
+          limite_por_transacao: number
+          profile_id: string
+          status: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "sub_users"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
     }
     Enums: {
